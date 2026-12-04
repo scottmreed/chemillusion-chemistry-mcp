@@ -70,18 +70,21 @@ clients that do not load skills from a plugin.
 
 ## Limits
 
-Each tool category has a free daily allowance per client and a per-minute request
-limit. When you reach one, the tool returns a JSON-RPC error with `retry_after` in
-seconds, and the other tool categories keep working. Requests over 64 KiB and JSON-RPC
-batches are refused. Requests for controlled-substance synthesis are refused.
+Each tool category (basic, render, mechanism, skill) has a free daily allowance per
+client, and every request counts toward a per-minute request limit. When you reach a
+limit the server answers HTTP 429 with a JSON-RPC error (code `-32000`). The seconds to
+wait are in `error.data.retry_after` and in the `Retry-After` header. When a daily
+allowance runs out, the other tool categories keep working. Requests over 64 KiB are
+refused (HTTP 413) and JSON-RPC batches are refused (HTTP 400). Requests for
+controlled-substance synthesis are refused.
 
 ## Privacy
 
 The server needs no account and never receives your conversation, only the arguments
-of each tool call. Usage records hold the tool name, success and duration only: no IP
-address, no user identity, no arguments. Rendered figures may be saved to ChemIllusion
-storage so that clients can show them by link. See the [ChemIllusion Privacy Policy](https://chemillusion.com) for the
-hosted service.
+of each tool call. Rendered figures are returned to your client inline in the tool
+result; ChemIllusion does not save them to storage. Usage records hold the tool name,
+success and duration only: no IP address, no user identity, no arguments. See the
+[ChemIllusion Privacy Policy](https://chemillusion.com/privacy) for the hosted service.
 
 ## Test it
 
@@ -117,9 +120,17 @@ No step needs a login or payment.
 
 ## Support
 
-Issues and questions: open an issue in this repository.
+Questions and bug reports: email [support@chemillusion.com](mailto:support@chemillusion.com)
+or open an issue in this repository.
+
+## Security
+
+To report a vulnerability, follow [SECURITY.md](SECURITY.md). Reports go to
+[support@chemillusion.com](mailto:support@chemillusion.com), ChemIllusion's published
+contact address; please do not file them as public issues.
 
 ## License
 
-MIT for everything in this repository; see [LICENSE](LICENSE). The ChemIllusion name
-and logo are not covered by the license; see [NOTICE.md](NOTICE.md).
+MIT for everything in this repository; see [LICENSE](LICENSE). Copyright (c) 2026
+MolLogic LLC (dba ChemIllusion). The ChemIllusion name and logo are not covered by the
+license; see [NOTICE.md](NOTICE.md).
