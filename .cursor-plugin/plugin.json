@@ -2,8 +2,12 @@
   "name": "chemillusion-chemistry",
   "version": "1.0.1",
   "description": "Free chemistry tools for agents: render and highlight molecules, validate SMILES, look up compounds, analyze reactions and symmetry, draw Newman projections, sugar projections and reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow examples. No account needed.",
-  "author": { "name": "ChemIllusion" },
+  "author": {
+    "name": "MolLogic LLC (dba ChemIllusion)",
+    "email": "support@chemillusion.com"
+  },
   "homepage": "https://chemillusion.com",
+  "repository": "https://github.com/scottmreed/chemillusion-chemistry-mcp",
   "license": "MIT",
   "keywords": ["chemistry", "molecules", "smiles", "rdkit", "reaction-mechanisms", "education", "mcp"],
   "logo": "assets/logo.png"
