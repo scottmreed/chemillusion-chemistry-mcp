@@ -136,9 +136,11 @@ def main() -> int:
     step("render_molecule (caffeine)", render)
 
     def newman():
-        out = c.call("render_newman_projection", {"smiles": "CCCC", "bond_atoms": [1, 2]})
+        out = c.call("render_newman_projection",
+                     {"front_top": "CH3", "back_top": "CH3", "dihedral_degrees": 180})
         assert not out.get("isError"), text_of(out)[:200]
-        return "butane C2-C3"
+        assert any(p.get("type") == "image" for p in out.get("content", [])), text_of(out)[:200]
+        return "butane C2-C3, anti"
 
     step("render_newman_projection (butane)", newman)
 

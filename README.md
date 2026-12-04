@@ -106,8 +106,9 @@ Choose transport "Streamable HTTP" and enter the server URL above. Then:
 1. **List tools.** 26 tools appear.
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
-3. **`render_newman_projection`** with `{"smiles": "CCCC"}` returns a Newman projection
-   of butane.
+3. **`render_newman_projection`** with
+   `{"front_top": "CH3", "back_top": "CH3", "dihedral_degrees": 180}` returns the anti
+   conformer of butane (the other four positions default to H).
 4. **`validate_smiles`** with `{"smiles": "C1CC(("}` reports the SMILES as invalid.
 5. **`search_mechanism_animations`** with `{"query": "SN2"}` returns reviewed examples,
    or an empty list if none is published yet.
