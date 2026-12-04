@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ChemIllusion Chemistry">
+  <title>ChemIllusion Chemistry</title>
+  <rect width="512" height="512" fill="#1a202c"/>
+  <g fill="none" stroke="#f59e0b" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="256.0,84.0 405.0,170.0 405.0,342.0 256.0,428.0 107.0,342.0 107.0,170.0" stroke-width="36"/>
+    <g stroke-width="22"><line x1="363.0" y1="207.8" x2="363.0" y2="304.2"/><line x1="244.2" y1="372.7" x2="160.8" y2="324.5"/><line x1="160.8" y1="187.5" x2="244.2" y2="139.3"/></g>
+  </g>
+</svg>
