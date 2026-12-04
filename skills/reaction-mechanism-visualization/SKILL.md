@@ -1,0 +1,52 @@
+---
+name: reaction-mechanism-visualization
+description: Explain an organic reaction mechanism step by step with curved arrows, using reviewed ChemIllusion mechanism animations when one matches. Use when someone asks how a reaction happens, asks for arrow pushing, or names a mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl.
+metadata:
+  publisher: ChemIllusion
+  release: "2026.12.04-1"
+  chemillusion-tools: "search_mechanism_animations get_mechanism_animation analyze_reaction render_molecule render_reaction_coordinate_diagram"
+---
+
+# Reaction mechanism visualization
+
+Give a correct, step-by-step account of how bonds break and form, and show it with a
+reviewed visual when one exists.
+
+## Workflow
+
+1. **Search the reviewed library first.** Call `search_mechanism_animations` with the
+   user's words (`query`, for example "SN2 inversion" or "hydroxide adds to acetone").
+   Add `reaction_family` (`substitution`, `elimination`, `acid_base`, `carbonyl`) only
+   when you are sure of it.
+2. **If there is a match**, call `get_mechanism_animation` with its `reference_id`.
+   Show the step drawings it returns, then explain each step in your own words using
+   its transcript. Keep its provenance: say it is a reviewed ChemIllusion example.
+3. **If there is no match**, say that no reviewed animation exists for this reaction.
+   You may still explain the mechanism in text, draw the starting materials and products
+   with `render_molecule`, and check a balanced reaction SMILES with `analyze_reaction`.
+   Label that explanation as your own, not a reviewed or verified mechanism.
+
+## Explaining arrows
+
+- Each curved arrow starts at electrons (a lone pair or a bond) and ends at an atom or
+  bond. Name both ends: "the oxygen lone pair attacks C1".
+- Track formal charges after every step and check that charge balances.
+- Show every proton transfer as its own arrow; do not hide a proton in "H+ is lost".
+- For stereochemistry, state what happens at each stereocentre (inversion in SN2,
+  loss of configuration at a planar carbocation in SN1).
+
+## What the visuals are and are not
+
+The reviewed animations replay the curved-arrow steps atom by atom and pass the
+engine's checks. Their 3D geometry is illustrative. Do not describe them as computed
+transition states, reaction trajectories, energy barriers or rates. If the user wants
+an energy profile, `render_reaction_coordinate_diagram` draws a qualitative one; say
+that it is schematic unless they supply measured or computed energies.
+
+## Checks and refusals
+
+- `get_mechanism_animation` answers `not_found` for anything that is not a published,
+  reviewed example. Do not keep probing other IDs.
+- If a tool is unavailable or rate-limited, give the text explanation and say the visual
+  could not be loaded.
+- Without a connected ChemIllusion server, label the whole answer as unverified.
