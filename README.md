@@ -54,6 +54,9 @@ Your client lists the exact schemas (`tools/list`).
 examples that ChemIllusion has reviewed and approved for public use: a step-by-step
 transcript, 2D curved-arrow drawings of each step and a verification summary. They
 return an empty result when no reviewed example matches; that is not an error.
+Pass `include_gif: true` to `get_mechanism_animation` to also get the curved-arrow
+drawing as one short animated GIF (60-320 KB, ChemIllusion-branded). It is off by
+default, and whether it animates depends on your client.
 
 ## Skills
 

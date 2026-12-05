@@ -21,6 +21,8 @@ reviewed visual when one exists.
 2. **If there is a match**, call `get_mechanism_animation` with its `reference_id`.
    Show the step drawings it returns, then explain each step in your own words using
    its transcript. Keep its provenance: say it is a reviewed ChemIllusion example.
+   If the user asks for an animation or GIF, call it again with `include_gif: true`; it
+   adds one short animated GIF of the same drawing. Not every host animates it.
 3. **If there is no match**, say that no reviewed animation exists for this reaction.
    You may still explain the mechanism in text and draw the starting materials and
    products with `render_molecule`. Label that explanation as your own, not a reviewed or
