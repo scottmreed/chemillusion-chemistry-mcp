@@ -3,7 +3,7 @@ name: stereochemistry-and-conformations
 description: Show and explain molecular shape, symmetry and conformations, including Newman projections, chirality, point groups, hybridization and sugar projections. Use when someone asks about staggered or eclipsed conformers, gauche or anti, chirality, meso compounds, symmetry elements, sp/sp2/sp3 atoms, or Fischer and Haworth projections.
 metadata:
   publisher: ChemIllusion
-  release: "2026.12.04-2"
+  release: "2026.12.04-3"
   chemillusion-tools: "render_newman_projection analyze_symmetry analyze_hybridization render_sugar_projection get_molecular_properties identify_molecule validate_smiles render_molecule"
 ---
 
@@ -73,15 +73,18 @@ molecule is achiral. So:
 
 ## Sugar projections
 
-`render_sugar_projection` draws sugars from its curated catalog. A Haworth projection
-needs the ring (cyclic hemiacetal) SMILES with the anomeric centre specified; an
-open-chain SMILES gives a Fischer projection only. If the user names α or β, check the
-anomeric stereo mark matches before you draw.
+`render_sugar_projection` draws the projection from the structure you give it and also
+reports whether that structure matches a sugar in its curated catalog (`identity`). A
+Haworth projection needs the ring (cyclic hemiacetal) SMILES; specify the anomeric
+centre so the drawing shows α or β. An open-chain SMILES gives a Fischer projection
+only. If the user names α or β, check the anomeric stereo mark matches before you draw.
 
 ## Checks and refusals
 
-- If a sugar is not in the tool's curated catalog it says so; do not draw a projection
-  by hand and present it as the tool's output.
+- If `identity` shows no catalog match, the drawing is still the tool's rendering of
+  your SMILES, but do not name the sugar from the catalog; name it yourself and say so.
+- If the tool refuses a structure (for example an open-chain SMILES for Haworth), say
+  so; do not draw a projection by hand and present it as the tool's output.
 - If a tool is unavailable or rate-limited, describe the representation in words.
 - Without a connected ChemIllusion server, label conformational, stereochemical and
   symmetry claims as unverified.

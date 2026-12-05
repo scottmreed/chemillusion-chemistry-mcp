@@ -3,7 +3,7 @@ name: molecule-visualization
 description: Draw, check and describe a chemical structure from a name or SMILES. Use when someone asks to show, draw, render, highlight or identify a molecule, or asks for its formula, molecular weight or basic properties.
 metadata:
   publisher: ChemIllusion
-  release: "2026.12.04-2"
+  release: "2026.12.04-3"
   chemillusion-tools: "identify_molecule validate_smiles render_molecule highlight_atoms highlight_bonds highlight_mcs show_hydrogens show_atom_labels get_molecular_properties analyze_molecule"
 ---
 
