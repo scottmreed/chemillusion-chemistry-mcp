@@ -3,7 +3,7 @@ name: reaction-mechanism-visualization
 description: Explain an organic reaction mechanism step by step with curved arrows, using reviewed ChemIllusion mechanism animations when one matches. Use when someone asks how a reaction happens, asks for arrow pushing, or names a mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl.
 metadata:
   publisher: ChemIllusion
-  release: "2026.12.04-2"
+  release: "2026.12.04-3"
   chemillusion-tools: "search_mechanism_animations get_mechanism_animation analyze_reaction render_molecule render_reaction_coordinate_diagram"
 ---
 
@@ -35,8 +35,14 @@ reviewed visual when one exists.
 - Each curved arrow starts at electrons (a lone pair or a bond) and ends at an atom or
   bond. Name both ends: "the oxygen lone pair attacks C1".
 - Track formal charges after every step and check that charge balances.
-- Show every proton transfer as its own step with two arrows: one from the base's lone
-  pair to the H, and one from the H–A bond to A. Do not hide a proton in "H+ is lost".
+- Show a standalone acid–base step (a proton transfer and nothing else) as its own step
+  with two arrows: one from the base's lone pair to the H, and one from the H–A bond to
+  A. Do not hide a proton in "H+ is lost".
+- Do not split a concerted step to isolate a proton transfer. In E2, the base removes
+  the β-H while the C–H electrons form the C=C π bond and the leaving group departs:
+  one step, three arrows (base lone pair → H, C–H bond → C–C, C–leaving-group bond →
+  leaving group), with no carbanion intermediate. Split it only for E1cb, where the
+  carbanion is a real intermediate.
 - For stereochemistry, state what happens at each stereocentre (inversion in SN2,
   loss of configuration at a planar carbocation in SN1).
 
