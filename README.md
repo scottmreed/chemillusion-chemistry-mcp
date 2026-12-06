@@ -45,7 +45,7 @@ works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
 | Styling a drawing | `highlight_atoms`, `highlight_bonds`, `highlight_mcs`, `change_molecule_color`, `show_atom_labels`, `show_hydrogens`, `rotate_molecule`, `rotate_around_atom` |
 | Structure and shape | `analyze_symmetry`, `analyze_hybridization`, `render_newman_projection`, `render_sugar_projection` |
 | Reactions | `analyze_reaction`, `render_reaction_coordinate_diagram` |
-| Mechanisms | `search_mechanism_animations`, `get_mechanism_animation` |
+| Mechanisms | `search_mechanism_animations`, `get_mechanism_animation`, `generate_mechanism_animation` |
 | Skills | `list_chemistry_skills`, `read_chemistry_skill` |
 
 Your client lists the exact schemas (`tools/list`).
@@ -54,9 +54,19 @@ Your client lists the exact schemas (`tools/list`).
 examples that ChemIllusion has reviewed and approved for public use: a step-by-step
 transcript, 2D curved-arrow drawings of each step and a verification summary. They
 return an empty result when no reviewed example matches; that is not an error.
-Pass `include_gif: true` to `get_mechanism_animation` to also get the curved-arrow
-drawing as one short animated GIF (60-320 KB, ChemIllusion-branded). It is off by
-default, and whether it animates depends on your client.
+Pass `include_animation: true` to `get_mechanism_animation` to also return the
+reviewed 3D molecular GIF when one has been published for that example
+(ChemIllusion-branded, typically under 1 MB). Add `include_captions: true` for a
+step caption under the inline GIF only; the stable `gif_url` stays caption-free.
+Both flags are off by default, and whether a client animates the GIF depends on
+the host. If no GIF has been published yet, `animation` is null and the 2D step
+drawings are still returned.
+
+If no reviewed example fits the requested chemistry, `generate_mechanism_animation`
+can build an unreviewed animation from structured reaction input (starting SMILES
+and explicit electron-movement steps). Generated output is engine-checked, not
+reviewed, and is returned inline without being saved. Generation is rate-limited
+(a small number of calls per hour per client, plus a daily cap).
 
 ## Skills
 
@@ -109,7 +119,7 @@ npx @modelcontextprotocol/inspector
 
 Choose transport "Streamable HTTP" and enter the server URL above. Then:
 
-1. **List tools.** 26 tools appear.
+1. **List tools.** 27 tools appear.
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
 3. **`render_newman_projection`** with

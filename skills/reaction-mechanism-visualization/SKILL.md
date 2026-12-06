@@ -1,10 +1,10 @@
 ---
 name: reaction-mechanism-visualization
-description: Explain an organic reaction mechanism step by step with curved arrows, using reviewed ChemIllusion mechanism animations when one matches. Use when someone asks how a reaction happens, asks for arrow pushing, or names a mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl.
+description: Explain an organic reaction mechanism step by step with curved arrows, using reviewed MyMol by ChemIllusion mechanism animations when one matches. Use when someone asks how a reaction happens, asks for arrow pushing, or names a mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl.
 metadata:
-  publisher: ChemIllusion
-  release: "2026.12.04-3"
-  chemillusion-tools: "search_mechanism_animations get_mechanism_animation analyze_reaction render_molecule render_reaction_coordinate_diagram"
+  publisher: MyMol by ChemIllusion
+  release: "2026.12.05-1"
+  chemillusion-tools: "search_mechanism_animations get_mechanism_animation generate_mechanism_animation analyze_reaction render_molecule render_reaction_coordinate_diagram"
 ---
 
 # Reaction mechanism visualization
@@ -19,15 +19,19 @@ reviewed visual when one exists.
    Add `reaction_family` (`substitution`, `elimination`, `acid_base`, `carbonyl`) only
    when you are sure of it.
 2. **If there is a match**, call `get_mechanism_animation` with its `reference_id`.
-   Show the step drawings it returns, then explain each step in your own words using
-   its transcript. Keep its provenance: say it is a reviewed ChemIllusion example.
-   If the user asks for an animation or GIF, call it again with `include_gif: true`; it
-   adds one short animated GIF of the same drawing. Not every host animates it.
-3. **If there is no match**, say that no reviewed animation exists for this reaction.
-   You may still explain the mechanism in text and draw the starting materials and
-   products with `render_molecule`. Label that explanation as your own, not a reviewed or
-   verified mechanism. An empty search result is normal: the library holds a small set of
-   reviewed examples, so do not retry with many reworded queries.
+   Show the step drawings it returns (and link to its 3D animation GIF when `animation`
+   is present, or pass `include_animation` as true when the user wants the animated 3D
+   GIF inline; add `include_captions` as true for a step caption under it), then explain each step in your own words using its transcript. Keep its
+   provenance: say it is a reviewed MyMol by ChemIllusion example with illustrative geometry, not
+   a computed pathway.
+3. **If no result fits the requested chemistry and teaching scope**, use
+   `generate_mechanism_animation` with structured reaction input, following the example
+   below. A keyword match alone is not enough: compare substrates, bond changes,
+   stereochemistry and the concept requested. Do not substitute a generic reaction
+   when the user asked for a specific one. Do not repeatedly reword a failed search.
+   If the request lacks enough chemistry to write valid steps, ask for the starting
+   structures and electron movements in plain language. This tool does not predict a
+   mechanism from a reaction name or prose. Label generated output **unreviewed**.
 4. **`analyze_reaction` is not a balance check.** It reports atom economy, process mass
    intensity and atom-mapping status for a reaction SMILES. Check atoms and charge
    balance yourself, by counting, and say that you did.
@@ -62,4 +66,57 @@ that it is schematic unless they supply measured or computed energies.
   reviewed example. Do not keep probing other IDs.
 - If a tool is unavailable or rate-limited, give the text explanation and say the visual
   could not be loaded.
-- Without a connected ChemIllusion server, label the whole answer as unverified.
+- Without a connected MyMol by ChemIllusion server, label the whole answer as unverified.
+
+## Generating a new animation
+
+The tool takes `reaction` and `dimension` (`2d`, the default, or `3d`). Use 2D for
+curved-arrow steps; use 3D when the request calls for spatial motion. Both are
+illustrations, not simulations. There is no title or free-text procedure input.
+
+Atom IDs are `a1`, `a2`, ... in the order atoms are parsed from `initial_smiles`,
+including dot-separated species. Atom-map labels do not choose IDs. Added species
+receive subsequent IDs. An `expose_hydrogen` operation exposes one implicit H on
+its `atom_id` and gives that H the next ID. Never renumber atoms between steps.
+Electron actions in a single `step` happen simultaneously.
+
+For an SN2 substitution of bromomethane by hydroxide:
+
+```json
+{
+  "reaction": {
+    "initial_smiles": "CBr.[OH-]",
+    "operations": [{
+      "kind": "step",
+      "actions": [
+        {"action_id": "attack", "source": {"kind": "lone_pair", "atom_id": "a3"}, "target": {"kind": "atom", "atom_id": "a1"}},
+        {"action_id": "leave", "source": {"kind": "bond", "atom_ids": ["a1", "a2"]}, "target": {"kind": "atom", "atom_id": "a2"}}
+      ]
+    }]
+  },
+  "dimension": "2d"
+}
+```
+
+Other operations are `{"kind":"add_species","smiles":"O"}` and
+`{"kind":"expose_hydrogen","atom_id":"a1"}`. The server constructs the states
+and products and checks each step. Do not submit invented product states or scores.
+
+Limits, checked before rendering:
+- 80 heavy atoms, 20 species, 20 arrows per step, at every state.
+- Six reaction steps, 24 total operations, 64,000 input bytes, 240 explicit atoms in 2D.
+- 3D: 40 heavy atoms, 120 total atoms including hydrogens, and the free-account
+  strict eligibility checks. If these fail, explain the refusal; use 2D only when
+  it still satisfies the request and passes validation.
+- Three generation calls per hour per source on each surface, including shared
+  host addresses. Existing public limits also apply. Marketplace additionally
+  allows six generations per source per day and 100 per day across that surface.
+
+The same valid input and dimension reuse generated media within a server worker's
+bounded cache. A cache hit still consumes a call. Generated media never enter the
+reviewed catalog. Marketplace returns GIF inline without storing it; other surfaces
+also provide hosted GIF/MP4 links when publication succeeds. Use returned media,
+not invented URLs. Hosts that do not display inline GIF may only show a still.
+On `busy` or rate limit, explain the wait; do not retry in a loop. On invalid input,
+correct the chemistry before retrying. On a policy refusal, do not suggest edits
+that evade it. Do not supply synthesis reagents, conditions or procedures.
