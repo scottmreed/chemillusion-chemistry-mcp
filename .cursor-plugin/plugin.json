@@ -1,6 +1,6 @@
 {
   "name": "chemillusion-chemistry",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Free chemistry tools for agents: render and highlight molecules, validate SMILES, look up compounds, analyze reactions and symmetry, draw Newman projections, sugar projections and reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow examples. No account needed.",
   "author": {
     "name": "MolLogic LLC (dba ChemIllusion)",
