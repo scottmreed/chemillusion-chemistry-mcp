@@ -2,9 +2,9 @@
 name: chemistry-teaching-figures
 description: Choose and make the right figure for teaching a chemistry concept, with an accessible caption. Use when someone preparing a lesson, slide, worksheet or explanation asks which diagram to use, or asks for a structure, mechanism, energy profile, conformation or symmetry figure.
 metadata:
-  publisher: ChemIllusion
-  release: "2026.12.04-3"
-  chemillusion-tools: "render_molecule highlight_atoms render_reaction_coordinate_diagram render_newman_projection render_sugar_projection analyze_symmetry analyze_hybridization search_mechanism_animations get_mechanism_animation calculate_molecule"
+  publisher: MyMol by ChemIllusion
+  release: "2026.12.04-2"
+  chemillusion-tools: "render_molecule highlight_atoms render_reaction_coordinate_diagram render_newman_projection render_sugar_projection analyze_symmetry analyze_hybridization search_mechanism_animations get_mechanism_animation generate_mechanism_animation calculate_molecule"
 ---
 
 # Chemistry teaching figures
@@ -29,9 +29,10 @@ Use one figure per idea. If two concepts compete, ask which one the lesson is ab
 
 ## Using the tools well
 
-- **Mechanisms.** If `search_mechanism_animations` finds nothing, say that no reviewed
-  animation exists, then teach the mechanism with numbered text steps and
-  `render_molecule` drawings of each species. Label that version as your own.
+- **Mechanisms.** Search the reviewed library first and use a result only when its chemistry
+  and teaching scope fit. Otherwise read `reaction-mechanism-visualization` and use
+  `generate_mechanism_animation` with explicit structured steps within its limits.
+  Label generated results as unreviewed; ask for missing chemistry when needed.
 - **Energy profiles.** `render_reaction_coordinate_diagram` takes a `spec` with up to six
   `steps`. Give each step a `type` (`exergonic` or `endergonic`) and a `barrier`
   (`small`, `medium` or `large`), and optionally a `ts_label`; add a `title` and
@@ -66,4 +67,4 @@ mechanisms, list the steps as numbered text so the figure is not the only explan
 
 - If a tool refuses or is rate-limited, give the caption and a text description so the
   lesson still works.
-- Without a connected ChemIllusion server, mark every structure and number as unverified.
+- Without a connected MyMol by ChemIllusion server, mark every structure and number as unverified.

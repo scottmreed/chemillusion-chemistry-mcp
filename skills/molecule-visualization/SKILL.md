@@ -2,8 +2,8 @@
 name: molecule-visualization
 description: Draw, check and describe a chemical structure from a name or SMILES. Use when someone asks to show, draw, render, highlight or identify a molecule, or asks for its formula, molecular weight or basic properties.
 metadata:
-  publisher: ChemIllusion
-  release: "2026.12.04-3"
+  publisher: MyMol by ChemIllusion
+  release: "2026.12.04-2"
   chemillusion-tools: "identify_molecule validate_smiles render_molecule highlight_atoms highlight_bonds highlight_mcs show_hydrogens show_atom_labels get_molecular_properties analyze_molecule"
 ---
 
@@ -53,5 +53,5 @@ with their units, and label them as computed by RDKit.
   Report the refusal plainly. Do not retry with altered input to get around it.
 - If a tool is unavailable or rate-limited, say so and give the SMILES and a text
   description instead.
-- Without a connected ChemIllusion server, you can still explain the structure in words,
+- Without a connected MyMol by ChemIllusion server, you can still explain the structure in words,
   but say that the SMILES and any properties are unverified.
