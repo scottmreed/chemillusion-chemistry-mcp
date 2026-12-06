@@ -6,7 +6,7 @@ symmetry and hybridization, draw Newman projections, sugar projections and
 reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow
 examples. No account, no API key, no payment.
 
-This repository is the plugin package only: a manifest, the MCP server address, four
+This repository is the plugin package only: a manifest, the MCP server address, five
 Agent Skills, and a smoke test. The tools run on ChemIllusion's hosted server.
 
 ```
@@ -33,6 +33,18 @@ Transport: Streamable HTTP. Authentication: none.
 claude mcp add --transport http chemillusion https://chemillusion.com/mcp/marketplace/mcp
 ```
 
+**Google Gemini.** Gemini uses a separate address with a reduced tool set that follows
+Google's Connected Apps policy:
+
+```
+https://chemillusion.com/mcp/gemini/mcp
+```
+
+It has the same drawing, lookup, reaction and reviewed-mechanism tools, but no skill
+tools or skill resources, no NMR tools, and no tools that save to an account. Tool
+descriptions only describe the tool itself; the guidance on combining tools is in
+the server instructions.
+
 **Any other MCP client.** Add a remote (Streamable HTTP) server with the URL above.
 For clients that only run local stdio servers, a generic bridge such as `mcp-remote`
 works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
@@ -46,7 +58,12 @@ works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
 | Structure and shape | `analyze_symmetry`, `analyze_hybridization`, `render_newman_projection`, `render_sugar_projection` |
 | Reactions | `analyze_reaction`, `render_reaction_coordinate_diagram` |
 | Mechanisms | `search_mechanism_animations`, `get_mechanism_animation`, `generate_mechanism_animation` |
+| NMR spectra | `start_nmr_analysis`, `get_nmr_analysis`, `revise_nmr_analysis`, `export_nmr_figure`, `save_nmr_analysis` |
 | Skills | `list_chemistry_skills`, `read_chemistry_skill` |
+
+That is 32 tools on the marketplace address. The Gemini address lists 25: everything
+above except the NMR and skill rows. `save_nmr_analysis` is marked `destructiveHint`
+because it writes to a ChemIllusion account, so most clients ask before running it.
 
 Your client lists the exact schemas (`tools/list`).
 
@@ -70,16 +87,17 @@ reviewed, and is returned inline without being saved. Generation is rate-limited
 
 ## Skills
 
-Four Agent Skills in [`skills/`](skills/) show an agent how to combine the tools:
+Five Agent Skills in [`skills/`](skills/) show an agent how to combine the tools:
 
 - `molecule-visualization`: drawing and annotating molecules from names or SMILES
 - `reaction-mechanism-visualization`: explaining arrow pushing with reviewed examples
 - `stereochemistry-and-conformations`: R/S, E/Z, Newman projections and conformers
 - `chemistry-teaching-figures`: figures for slides, handouts and problem sets
+- `nmr-spectrum-analysis`: reading and assigning a 1D ¹H or ¹³C Bruker spectrum
 
 The server serves the same files as MCP resources
 (`skill://chemillusion/<name>/SKILL.md`) and through `read_chemistry_skill`, for
-clients that do not load skills from a plugin.
+clients that do not load skills from a plugin. The Gemini address serves neither.
 
 ## Limits
 
@@ -88,16 +106,33 @@ client, and every request counts toward a per-minute request limit. When you rea
 limit the server answers HTTP 429 with a JSON-RPC error (code `-32000`). The seconds to
 wait are in `error.data.retry_after` and in the `Retry-After` header. When a daily
 allowance runs out, the other tool categories keep working. Requests over 64 KiB are
-refused (HTTP 413) and JSON-RPC batches are refused (HTTP 400). Requests for
-controlled-substance synthesis are refused.
+refused (HTTP 413) and JSON-RPC batches are refused (HTTP 400).
+
+Requests are screened for chemical weapons, explosives and controlled substances, by
+name and by chemical structure (including reaction SMILES). A refused request gets a
+short, generic error (JSON-RPC `-32602`). No screen is perfect; misuse is against the
+[ChemIllusion Terms of Service](https://chemillusion.com/terms).
 
 ## Privacy
 
 The server needs no account and never receives your conversation, only the arguments
 of each tool call. Rendered figures are returned to your client inline in the tool
-result; ChemIllusion does not save them to storage. Usage records hold the tool name,
-success and duration only: no IP address, no user identity, no arguments. See the
-[ChemIllusion Privacy Policy](https://chemillusion.com/privacy) for the hosted service.
+result; ChemIllusion does not save them to storage. ChemIllusion keeps:
+
+- a usage record: tool name, success and duration;
+- a redacted copy of the chemistry inputs for 30 days. Structures, compound names and
+  options are kept (shortened to 300 characters). Free text is replaced by its length,
+  files by their size, and e-mail addresses, web addresses and phone numbers are
+  masked. The copy has no IP address, no user identity and no session, and is used to
+  find broken tools and review refused requests.
+
+Your IP address is checked in memory for rate limits and is not stored. NMR analyses
+started in chat are deleted after 24 hours unless you save one to an account.
+
+The tools are for a general audience aged 13 and over and are not directed to children
+under 13. How to manage or delete data:
+[chemillusion.com/legal/mcp](https://chemillusion.com/legal/mcp). Full policy:
+[ChemIllusion Privacy Policy](https://chemillusion.com/privacy).
 
 ## Test it
 
@@ -105,11 +140,14 @@ The smoke test uses the Python standard library only:
 
 ```bash
 python3 scripts/smoke_test.py
+python3 scripts/smoke_test.py https://chemillusion.com/mcp/gemini/mcp --gemini
 ```
 
 It connects, lists tools and resources, validates and renders caffeine, refuses an
 invalid SMILES, draws a Newman projection of butane, searches for an SN2 mechanism and
-reads a skill. It prints `PASS`/`FAIL` per step and exits non-zero on any failure.
+reads a skill. With `--gemini` it checks the Gemini rules instead of reading a skill: no
+skill tools, and no tool description that names another tool. It prints `PASS`/`FAIL`
+per step and exits non-zero on any failure.
 
 By hand, with the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
@@ -119,7 +157,7 @@ npx @modelcontextprotocol/inspector
 
 Choose transport "Streamable HTTP" and enter the server URL above. Then:
 
-1. **List tools.** 27 tools appear.
+1. **List tools.** 32 tools appear (25 on the Gemini address).
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
 3. **`render_newman_projection`** with
@@ -134,8 +172,10 @@ No step needs a login or payment.
 
 ## Support
 
-Questions and bug reports: email [support@chemillusion.com](mailto:support@chemillusion.com)
-or open an issue in this repository.
+Questions, bug reports, data requests and reports of wrong or harmful output: email
+[support@chemillusion.com](mailto:support@chemillusion.com) or open an issue in this
+repository. ChemIllusion Chemistry is operated by MolLogic LLC (dba ChemIllusion),
+Denver, Colorado.
 
 ## Security
 

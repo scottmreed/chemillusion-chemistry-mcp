@@ -6,12 +6,17 @@ in README.md: connect, list tools and resources, call a few tools, read a skill.
 
     python3 scripts/smoke_test.py                       # hosted server
     python3 scripts/smoke_test.py http://127.0.0.1:8000/mcp/marketplace/mcp
+    python3 scripts/smoke_test.py https://chemillusion.com/mcp/gemini/mcp --gemini
+
+``--gemini`` checks the Google Connected Apps rules instead of reading a skill: no
+skill tools or skill resources, and no tool description that names another tool.
 
 Exit code 0 when every step passes.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -75,7 +80,9 @@ def text_of(result: dict) -> str:
 
 
 def main() -> int:
-    url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_URL
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    gemini = "--gemini" in sys.argv[1:]
+    url = args[0] if args else DEFAULT_URL
     c = Client(url)
     failures = 0
 
@@ -108,10 +115,29 @@ def main() -> int:
     def list_resources():
         uris = [r["uri"] for r in c.request("resources/list")["resources"]]
         skills = [u for u in uris if u.startswith("skill://")]
+        if gemini:
+            assert not skills, f"Gemini must not serve skill resources: {skills}"
+            return "no skill resources"
         assert skills, "no skill:// resources"
         return f"{len(skills)} skills"
 
     step("resources/list", list_resources)
+
+    def gemini_rules():
+        banned = {"list_chemistry_skills", "read_chemistry_skill", "save_nmr_analysis"} & set(tools)
+        assert not banned, f"tools not allowed on Gemini: {sorted(banned)}"
+        offenders = []
+        for name, tool in tools.items():
+            props = set((tool.get("inputSchema") or {}).get("properties") or {})
+            text = tool.get("description") or ""
+            for other in set(tools) - {name} - props:
+                if re.search(rf"\b{re.escape(other)}\b", text):
+                    offenders.append(f"{name} -> {other}")
+        assert not offenders, f"descriptions name other tools: {offenders}"
+        return "no skill tools; descriptions are self-contained"
+
+    if gemini:
+        step("Gemini policy rules", gemini_rules)
 
     def validate_good():
         out = c.call("validate_smiles", {"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"})
@@ -158,7 +184,8 @@ def main() -> int:
                          {"uri": "skill://chemillusion/molecule-visualization/SKILL.md"})
         return f"{len(data['contents'][0]['text'])} chars"
 
-    step("read a skill (tool and resource)", skill)
+    if not gemini:
+        step("read a skill (tool and resource)", skill)
 
     print(f"\n{'All steps passed.' if not failures else f'{failures} step(s) failed.'}")
     return 1 if failures else 0
