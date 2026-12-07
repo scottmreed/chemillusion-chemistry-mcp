@@ -58,12 +58,14 @@ works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
 | Structure and shape | `analyze_symmetry`, `analyze_hybridization`, `render_newman_projection`, `render_sugar_projection` |
 | Reactions | `analyze_reaction`, `render_reaction_coordinate_diagram` |
 | Mechanisms | `search_mechanism_animations`, `get_mechanism_animation`, `generate_mechanism_animation` |
+| Mechanism checking | `start_mechanism`, `submit_mechanism_step`, `get_mechanism`, `backtrack_mechanism`, `save_mechanism` |
 | NMR spectra | `start_nmr_analysis`, `get_nmr_analysis`, `revise_nmr_analysis`, `export_nmr_figure`, `save_nmr_analysis` |
 | Skills | `list_chemistry_skills`, `read_chemistry_skill` |
 
-That is 32 tools on the marketplace address. The Gemini address lists 25: everything
-above except the NMR and skill rows. `save_nmr_analysis` is marked `destructiveHint`
-because it writes to a ChemIllusion account, so most clients ask before running it.
+That is 37 tools on the marketplace address. The Gemini address lists 25: everything
+above except the mechanism-checking, NMR and skill rows. `save_nmr_analysis` is marked
+`destructiveHint` because it writes to a ChemIllusion account, so most clients ask
+before running it.
 
 Your client lists the exact schemas (`tools/list`).
 
@@ -76,8 +78,8 @@ reviewed 3D molecular GIF when one has been published for that example
 (ChemIllusion-branded, typically under 1 MB). Add `include_captions: true` for a
 step caption under the inline GIF only; the stable `gif_url` stays caption-free.
 Both flags are off by default, and whether a client animates the GIF depends on
-the host. If no GIF has been published yet, `animation` is null and the 2D step
-drawings are still returned.
+the host. Branded 3D GIFs are published for the 18 reviewed catalog entries; if a
+GIF is missing, `animation` is null and the 2D step drawings are still returned.
 
 If no reviewed example fits the requested chemistry, `generate_mechanism_animation`
 can build an unreviewed animation from structured reaction input (starting SMILES
@@ -85,15 +87,21 @@ and explicit electron-movement steps). Generated output is engine-checked, not
 reviewed, and is returned inline without being saved. Generation is rate-limited
 (a small number of calls per hour per client, plus a daily cap).
 
+`start_mechanism`, `submit_mechanism_step`, `get_mechanism`, `backtrack_mechanism`
+and `save_mechanism` let a client propose a mechanism one elementary step at a time.
+ChemIllusion checks atom and charge balance and the curved arrows, and draws each
+accepted step. `save_mechanism` can write a copy to a ChemIllusion account.
+
 ## Skills
 
-Five Agent Skills in [`skills/`](skills/) show an agent how to combine the tools:
+Six Agent Skills in [`skills/`](skills/) show an agent how to combine the tools:
 
 - `molecule-visualization`: drawing and annotating molecules from names or SMILES
 - `reaction-mechanism-visualization`: explaining arrow pushing with reviewed examples
 - `stereochemistry-and-conformations`: R/S, E/Z, Newman projections and conformers
 - `chemistry-teaching-figures`: figures for slides, handouts and problem sets
 - `nmr-spectrum-analysis`: reading and assigning a 1D ¹H or ¹³C Bruker spectrum
+- `mechanism-step-checking`: proposing a mechanism one elementary step at a time, with a check and drawing after each step
 
 The server serves the same files as MCP resources
 (`skill://chemillusion/<name>/SKILL.md`) and through `read_chemistry_skill`, for
@@ -157,7 +165,7 @@ npx @modelcontextprotocol/inspector
 
 Choose transport "Streamable HTTP" and enter the server URL above. Then:
 
-1. **List tools.** 32 tools appear (25 on the Gemini address).
+1. **List tools.** 37 tools appear (25 on the Gemini address).
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
 3. **`render_newman_projection`** with

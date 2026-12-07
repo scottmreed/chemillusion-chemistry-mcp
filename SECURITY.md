@@ -20,7 +20,7 @@ best-effort policy of MolLogic LLC (dba ChemIllusion); it is not a bug bounty.
 
 ## Scope
 
-- **This repository:** the plugin manifest, the MCP server addresses, the five Agent Skills
+- **This repository:** the plugin manifest, the MCP server addresses, the six Agent Skills
   and the smoke test. It contains no server code and no credentials.
 - **The hosted server:** report problems with the tools themselves to the same address.
   Server source code is not published here.
