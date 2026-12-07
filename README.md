@@ -6,7 +6,7 @@ symmetry and hybridization, draw Newman projections, sugar projections and
 reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow
 examples. No account, no API key, no payment.
 
-This repository is the plugin package only: a manifest, the MCP server address, five
+This repository is the plugin package only: a manifest, the MCP server address, six
 Agent Skills, and a smoke test. The tools run on ChemIllusion's hosted server.
 
 ```
