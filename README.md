@@ -1,12 +1,12 @@
-# ChemIllusion Chemistry — MCP plugin
+# MyMol Chemistry — MCP plugin
 
-Free chemistry tools for AI agents, hosted by [ChemIllusion](https://chemillusion.com).
+MyMol Chemistry is the MCP server for [MyMol](https://mymol.app), ChemIllusion's iOS and Android chemistry app. The tools are hosted by [ChemIllusion](https://chemillusion.com).
 Draw and highlight molecules, check SMILES, look up compounds, analyze reactions,
 symmetry and hybridization, draw Newman projections, sugar projections and
 reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow
 examples. No account, no API key, no payment.
 
-This repository is the plugin package only: a manifest, the MCP server address, five
+This repository is the plugin package only: a manifest, the MCP server address, six
 Agent Skills, and a smoke test. The tools run on ChemIllusion's hosted server.
 
 ```
@@ -182,7 +182,7 @@ No step needs a login or payment.
 
 Questions, bug reports, data requests and reports of wrong or harmful output: email
 [support@chemillusion.com](mailto:support@chemillusion.com) or open an issue in this
-repository. ChemIllusion Chemistry is operated by MolLogic LLC (dba ChemIllusion),
+repository. MyMol Chemistry is operated by MolLogic LLC (dba ChemIllusion),
 Denver, Colorado.
 
 ## Security
