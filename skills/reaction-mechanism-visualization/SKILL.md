@@ -1,10 +1,10 @@
 ---
 name: reaction-mechanism-visualization
-description: Explain an organic reaction mechanism step by step with curved arrows, using reviewed MyMol by ChemIllusion mechanism animations when one matches. Use when someone asks how a reaction happens, asks for arrow pushing, or names a mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl.
+description: Show a known organic reaction mechanism as a reviewed MyMol by ChemIllusion animation, or animate a mechanism that is already worked out. Use when someone asks to see a named mechanism such as SN2, SN1, E2, proton transfer or nucleophilic addition to a carbonyl, or has the electron movements and wants them drawn. To derive or check a mechanism step by step, use mechanism-step-checking.
 metadata:
   publisher: MyMol by ChemIllusion
-  release: "2026.12.05-1"
-  chemillusion-tools: "search_mechanism_animations get_mechanism_animation generate_mechanism_animation analyze_reaction render_molecule render_reaction_coordinate_diagram"
+  release: "2026.12.06-2"
+  chemillusion-tools: "search_mechanism_animations get_mechanism_animation generate_mechanism_animation start_mechanism submit_mechanism_step analyze_reaction render_molecule render_reaction_coordinate_diagram"
 ---
 
 # Reaction mechanism visualization
@@ -14,6 +14,12 @@ reviewed visual when one exists.
 
 ## Workflow
 
+0. **Decide whether the mechanism is already known.** If the user asks you to derive, work
+   out, propose or check a mechanism, or to show each step of a reaction ("show me each
+   step", "what is the mechanism for X"), work it out with `start_mechanism` and
+   `submit_mechanism_step` (see the `mechanism-step-checking` guide) so every step is checked
+   and drawn. The animation tools below show a mechanism that is already worked out; they do
+   not derive one.
 1. **Search the reviewed library first.** Call `search_mechanism_animations` with the
    user's words (`query`, for example "SN2 inversion" or "cyanohydrin formation").
    Add `reaction_family` (`substitution`, `elimination`, `acid_base`, `carbonyl`) only
@@ -31,7 +37,10 @@ reviewed visual when one exists.
    when the user asked for a specific one. Do not repeatedly reword a failed search.
    If the request lacks enough chemistry to write valid steps, ask for the starting
    structures and electron movements in plain language. This tool does not predict a
-   mechanism from a reaction name or prose. Label generated output **unreviewed**.
+   mechanism from a reaction name or prose. Label generated output **unreviewed**. If the
+   engine rejects the electron actions, do not keep resubmitting variants: check the atom IDs,
+   expose any hydrogen that moves with `expose_hydrogen` first, or work the mechanism out with
+   `start_mechanism` and `submit_mechanism_step` instead.
 4. **`analyze_reaction` is not a balance check.** It reports atom economy, process mass
    intensity and atom-mapping status for a reaction SMILES. Check atoms and charge
    balance yourself, by counting, and say that you did.
