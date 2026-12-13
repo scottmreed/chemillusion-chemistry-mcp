@@ -115,8 +115,10 @@ Limits, checked before rendering:
 - 80 heavy atoms, 20 species, 20 arrows per step, at every state.
 - Six reaction steps, 24 total operations, 64,000 input bytes, 240 explicit atoms in 2D.
 - 3D: 40 heavy atoms, 120 total atoms including hydrogens, and the free-account
-  strict eligibility checks. If these fail, explain the refusal; use 2D only when
-  it still satisfies the request and passes validation.
+  strict eligibility checks. When a 3D refusal says to call again with
+  `dimension: "2d"`, do that once and tell the user you switched to 2D because
+  the step did not qualify for 3D. A refusal with `unrepresentable_state` means
+  the step cannot be drawn even in 2D: do not retry it.
 - Three generation calls per hour per source on each surface, including shared
   host addresses. Existing public limits also apply. Marketplace additionally
   allows six generations per source per day and 100 per day across that surface.
@@ -126,6 +128,7 @@ bounded cache. A cache hit still consumes a call. Generated media never enter th
 reviewed catalog. Marketplace returns GIF inline without storing it; other surfaces
 also provide hosted GIF/MP4 links when publication succeeds. Use returned media,
 not invented URLs. Hosts that do not display inline GIF may only show a still.
-On `busy` or rate limit, explain the wait; do not retry in a loop. On invalid input,
+The server already waits briefly for a render slot, so on `busy` or a rate limit
+explain the wait; do not retry in a loop. On invalid input,
 correct the chemistry before retrying. On a policy refusal, do not suggest edits
 that evade it. Do not supply synthesis reagents, conditions or procedures.

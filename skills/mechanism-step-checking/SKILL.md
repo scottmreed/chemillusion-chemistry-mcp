@@ -50,7 +50,11 @@ specified; they do not derive one, and a step you have not checked can fail thei
    steps that can be shown as a 3D animation and the tool that draws them. When
    that tool is in your connection, offer it ("Want to see step 1 in 3D?"); on a
    yes, call it with the handle and consecutive `steps` (up to 6). 3D covers proton transfer, substitution,
-   addition, elimination and resonance steps; other steps stay as 2D pictures.
+   addition, elimination, resonance, ionisation and cation capture steps (so SN1,
+   E1 and acyl substitution paths, with their tetrahedral collapse, qualify). When
+   no step qualifies, or 3D is refused, call it with `dimension: "2d"`, which
+   animates every replayable step. Never draw, code or generate your own
+   animation or video of the mechanism instead.
    For a user who is not signed in, the result also carries `keep_url`: show it,
    since opening it and signing in keeps the mechanism (and the chat's others).
 7. **`save_mechanism`** only when the user asks to keep it. Without a linked
