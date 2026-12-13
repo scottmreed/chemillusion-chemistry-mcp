@@ -1,6 +1,6 @@
 {
   "name": "chemillusion-chemistry",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "MyMol Chemistry: free, no-account tools for agents from ChemIllusion's iOS and Android chemistry app. Render and highlight molecules, validate SMILES, look up compounds, analyze reactions and symmetry, draw Newman projections, sugar projections and reaction-coordinate diagrams, explain reviewed reaction mechanisms, analyze 1D NMR, and check mechanism steps.",
   "author": {
     "name": "MolLogic LLC (dba ChemIllusion)",
