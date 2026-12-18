@@ -1,10 +1,13 @@
 # MyMol Chemistry — MCP plugin
 
-MyMol Chemistry is the MCP server for [MyMol](https://mymol.app), ChemIllusion's iOS and Android chemistry app. The tools are hosted by [ChemIllusion](https://chemillusion.com).
+MyMol Chemistry is the MCP server for [MyMol](https://mymol.app) — ChemIllusion's cross-platform chemistry tool across [MyMol Web](https://chemillusion.com/generator), iOS, and Android (*Draw it once. Use it everywhere.*). The tools are hosted by [ChemIllusion](https://chemillusion.com).
 Draw and highlight molecules, check SMILES, look up compounds, analyze reactions,
 symmetry and hybridization, draw Newman projections, sugar projections and
 reaction-coordinate diagrams, and explain reaction mechanisms with reviewed curved-arrow
-examples. No account, no API key, no payment.
+examples. The public marketplace endpoint needs no account, no API key, and no payment,
+with free daily allowances. Signed-in [MyMol Plus](https://mymol.app/plus) accounts (one
+paid productivity tier across MyMol Web and the MyMol app) unlock higher daily limits on
+compatible hosts (up to 50 NMR datasets/day, 50 saved spectra/month, and unmarked exports).
 
 This repository is the plugin package only: a manifest, the MCP server address, six
 Agent Skills, and a smoke test. The tools run on ChemIllusion's hosted server.
@@ -17,7 +20,16 @@ Transport: Streamable HTTP. Authentication: none.
 
 ## Install
 
-**Cursor / Grok Build.** Install from the marketplace, or add this to your `mcp.json`:
+### Compatible hosts and availability
+
+| Host | Status | Install / details |
+|---|---|---|
+| **ChatGPT** | Available | [Add MyMol to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b146750093c819188d6d9c096d571d8) — full public tool set including NMR processing and step-checked mechanisms; sign in to use your MyMol Plus or ChemIllusion plan's higher limits |
+| **Claude** | Available | [Add MyMol to Claude](https://claude.ai/plugins/id/plugin_01H1Ke5eqbroD16hwNUCvFgF?via=directory) — directory listing runs at guest daily limits; to use your MyMol Plus or ChemIllusion plan in Claude, add MyMol as a custom connector and sign in |
+| **Grok** | Listing in review | Same NMR and mechanism tools with daily limits — status at [chemillusion.com/ai](https://chemillusion.com/ai) |
+| **Gemini** | Listing in review | Read-only tool subset (no NMR uploads or mechanism sessions) — status at [chemillusion.com/ai](https://chemillusion.com/ai) |
+
+**Cursor / Grok Build.** Add this to your `mcp.json` (or install from the marketplace where available):
 
 ```json
 {
@@ -177,6 +189,16 @@ Choose transport "Streamable HTTP" and enter the server URL above. Then:
 6. **List resources** and read `skill://chemillusion/molecule-visualization/SKILL.md`.
 
 No step needs a login or payment.
+
+## Chemistry wherever you work
+
+- **MyMol Web** (Available): [chemillusion.com/generator](https://chemillusion.com/generator) — browser editor and free Molecular Wand.
+- **MyMol Plus** (Available): [mymol.app/plus](https://mymol.app/plus) — *Transform chemistry, not just draw it.* One paid tier across MyMol Web and the MyMol app.
+- **MyMol for iOS & Android** (Available): [App Store](https://apps.apple.com/app/mymol/id6822921197) · [Google Play](https://play.google.com/store/apps/details?id=app.mymol) · [mymol.app](https://mymol.app).
+- **Microsoft Word & PowerPoint** (Available): [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/office/WA200013603) · [chemillusion.com/office](https://chemillusion.com/office).
+- **Microsoft Excel** (Coming soon): [chemillusion.com/office](https://chemillusion.com/office).
+- **Google Docs & Slides** (Coming soon): [mymol.app/#early-access](https://mymol.app/#early-access).
+- **AI assistants**: overview and demos at [chemillusion.com/ai](https://chemillusion.com/ai).
 
 ## Support
 
