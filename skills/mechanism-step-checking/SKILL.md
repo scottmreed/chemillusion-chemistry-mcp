@@ -26,8 +26,9 @@ specified; they do not derive one, and a step you have not checked can fail thei
 
 ## The loop
 
-1. **`start_mechanism`** with `starting_materials` (SMILES), `products` when the
-   target is known, and `conditions` (`reagents`, `catalysts`). Every heavy atom
+1. **`start_mechanism`** with `starting_materials` (SMILES), `products` (SMILES)
+   when the target is known, and `conditions` (`reagents` and `catalysts` must
+   also be SMILES lists — e.g. `["CC[O-].[Na+]"]`, not `"NaOEt"`). Every heavy atom
    gets a map number; the result shows them in `mapped_current_state`, gives the
    `arrow_contract`, a `handle`, `revision` 0 and `expected_step_index` 0.
 2. Think of the next **single elementary step**: one bond-forming or
