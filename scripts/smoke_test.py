@@ -184,6 +184,7 @@ def main() -> int:
     def search():
         out = c.call("search_mechanism_animations", {"query": "SN2"})
         count = (out.get("structuredContent") or {}).get("count")
+        assert not out.get("isError") and type(count) is int and count >= 0, text_of(out)[:200]
         return f"{count} reviewed result(s)"
 
     step("search_mechanism_animations (SN2)", search)
@@ -197,6 +198,28 @@ def main() -> int:
 
     if not gemini:
         step("read a skill (tool and resource)", skill)
+
+        def exercise(name, arguments):
+            out = c.call(name, arguments)
+            assert not out.get("isError") and text_of(out), text_of(out)[:200]
+            if name == "molar_mass_from_formula":
+                assert "18.015" in text_of(out), text_of(out)[:200]
+
+        for name, arguments in {
+            "molar_mass_from_formula": {"formula": "H2O"},
+            "describe_structure": {"smiles": "CCO"},
+            "predict_nmr_spectrum": {"smiles": "CCO"},
+            "solve_nmr_structure": {
+                "peaks": [
+                    {"center_ppm": 1.25, "integration": 3, "multiplicity": "t"},
+                    {"center_ppm": 2.04, "integration": 3, "multiplicity": "s"},
+                    {"center_ppm": 4.12, "integration": 2, "multiplicity": "q"},
+                ],
+                "candidates": ["CCOC(=O)C"],
+            },
+            "lookup_reaction_thermochemistry": {"reaction_smiles": "C=C.[H][H]>>CC"},
+        }.items():
+            step(name, lambda name=name, arguments=arguments: exercise(name, arguments))
 
     print(f"\n{'All steps passed.' if not failures else f'{failures} step(s) failed.'}")
     return 1 if failures else 0
