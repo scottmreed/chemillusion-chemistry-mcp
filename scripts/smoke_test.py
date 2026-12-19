@@ -108,6 +108,17 @@ def main() -> int:
     def list_tools():
         tools.update({t["name"]: t for t in c.request("tools/list")["tools"]})
         assert "render_molecule" in tools, "render_molecule missing"
+        additions = {
+            "describe_structure", "molar_mass_from_formula", "predict_nmr_spectrum",
+            "solve_nmr_structure", "lookup_reaction_thermochemistry",
+        }
+        if gemini:
+            assert not additions.intersection(tools), "unexpected Gemini inventory change"
+        else:
+            assert not additions.difference(tools), f"missing tools: {sorted(additions.difference(tools))}"
+            assert "animate_mechanism" in tools
+            for name in additions:
+                assert tools[name]["annotations"]["readOnlyHint"] is True, name
         return f"{len(tools)} tools"
 
     step("tools/list", list_tools)

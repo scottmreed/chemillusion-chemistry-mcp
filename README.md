@@ -26,6 +26,7 @@ Transport: Streamable HTTP. Authentication: none.
 |---|---|---|
 | **ChatGPT** | Available | [Add MyMol to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b146750093c819188d6d9c096d571d8) — full public tool set including NMR processing and step-checked mechanisms; sign in to use your MyMol Plus or ChemIllusion plan's higher limits |
 | **Claude** | Available | [Add MyMol to Claude](https://claude.ai/plugins/id/plugin_01H1Ke5eqbroD16hwNUCvFgF?via=directory) — directory listing runs at guest daily limits; to use your MyMol Plus or ChemIllusion plan in Claude, add MyMol as a custom connector and sign in |
+| **Cursor** | Available | Install MyMol Chemistry from the marketplace or use the configuration below. |
 | **Grok** | Listing in review | Same NMR and mechanism tools with daily limits — status at [chemillusion.com/ai](https://chemillusion.com/ai) |
 | **Gemini** | Listing in review | Read-only tool subset (no NMR uploads or mechanism sessions) — status at [chemillusion.com/ai](https://chemillusion.com/ai) |
 
@@ -70,14 +71,21 @@ works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
 | Structure and shape | `analyze_symmetry`, `analyze_hybridization`, `render_newman_projection`, `render_sugar_projection` |
 | Reactions | `analyze_reaction`, `render_reaction_coordinate_diagram` |
 | Mechanisms | `search_mechanism_animations`, `get_mechanism_animation`, `generate_mechanism_animation` |
-| Mechanism checking | `start_mechanism`, `submit_mechanism_step`, `get_mechanism`, `backtrack_mechanism`, `save_mechanism` |
+| Mechanism checking | `start_mechanism`, `submit_mechanism_step`, `get_mechanism`, `backtrack_mechanism`, `save_mechanism`, `animate_mechanism` |
+| Added in 1.2 | `molar_mass_from_formula`, `describe_structure`, `predict_nmr_spectrum`, `solve_nmr_structure`, `lookup_reaction_thermochemistry` |
 | NMR spectra | `start_nmr_analysis`, `get_nmr_analysis`, `revise_nmr_analysis`, `export_nmr_figure`, `save_nmr_analysis` |
 | Skills | `list_chemistry_skills`, `read_chemistry_skill` |
 
-That is 37 tools on the marketplace address. The Gemini address lists 25: everything
-above except the mechanism-checking, NMR and skill rows. `save_nmr_analysis` is marked
+That is 43 tools on the marketplace address. The Gemini address lists 25: everything
+above except the mechanism-checking, 1.2 additions, NMR and skill rows. `save_nmr_analysis` is marked
 `destructiveHint` because it writes to a ChemIllusion account, so most clients ask
 before running it.
+
+For a formula such as CuSO4·5H2O, ask for molar mass and elemental
+composition. For a structure, ask for a plain-language description or expected
+NMR environments. The NMR estimates are approximate. Comparing a peak table
+ranks supplied candidates and cannot establish a unique structure. Reaction
+enthalpies come from a curated dataset with limited coverage.
 
 Your client lists the exact schemas (`tools/list`).
 
@@ -177,7 +185,7 @@ npx @modelcontextprotocol/inspector
 
 Choose transport "Streamable HTTP" and enter the server URL above. Then:
 
-1. **List tools.** 37 tools appear (25 on the Gemini address).
+1. **List tools.** 43 tools appear (25 on the Gemini address).
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
 3. **`render_newman_projection`** with
