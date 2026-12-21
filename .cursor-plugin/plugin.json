@@ -1,7 +1,7 @@
 {
   "name": "chemillusion-chemistry",
-  "version": "1.2.0",
-  "description": "MyMol Chemistry: free, no-account tools for agents from ChemIllusion's iOS and Android chemistry app. Render and highlight molecules, validate SMILES, look up compounds, analyze reactions and symmetry, draw Newman projections, sugar projections and reaction-coordinate diagrams, explain reviewed reaction mechanisms, analyze 1D NMR, check mechanism steps, describe structures, calculate formula masses, compare NMR candidates, and look up reaction enthalpies.",
+  "version": "1.3.0",
+  "description": "MyMol Chemistry: free, no-account tools for agents from ChemIllusion's iOS and Android chemistry app. Render and highlight molecules, validate SMILES, look up compounds, analyze reactions and symmetry, draw Newman projections, sugar projections and reaction-coordinate diagrams, explain reviewed reaction mechanisms, analyze 1D NMR, check mechanism steps, describe structures, calculate formula masses, compare NMR candidates, look up reaction enthalpies, and fit binding constants from Octet BLI and MicroCal ITC instrument files.",
   "author": {
     "name": "MolLogic LLC (dba ChemIllusion)",
     "email": "support@chemillusion.com"
@@ -9,6 +9,6 @@
   "homepage": "https://mymol.app",
   "repository": "https://github.com/scottmreed/chemillusion-chemistry-mcp",
   "license": "MIT",
-  "keywords": ["chemistry", "molecules", "smiles", "rdkit", "reaction-mechanisms", "education", "mcp"],
+  "keywords": ["chemistry", "molecules", "smiles", "rdkit", "reaction-mechanisms", "education", "biophysics", "mcp"],
   "logo": "assets/logo.png"
 }

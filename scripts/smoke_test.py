@@ -111,6 +111,7 @@ def main() -> int:
         additions = {
             "describe_structure", "molar_mass_from_formula", "predict_nmr_spectrum",
             "solve_nmr_structure", "lookup_reaction_thermochemistry",
+            "analyze_bli_kinetics", "analyze_itc_titration",
         }
         if gemini:
             assert not additions.intersection(tools), "unexpected Gemini inventory change"
@@ -204,6 +205,10 @@ def main() -> int:
             assert not out.get("isError") and text_of(out), text_of(out)[:200]
             if name == "molar_mass_from_formula":
                 assert "18.015" in text_of(out), text_of(out)[:200]
+            if name.startswith("analyze_"):
+                data = out.get("structuredContent") or {}
+                assert data.get("schema") == "chemillusion.instrument_result/1", str(data)[:200]
+                assert data.get("model_interpretations"), "no fit returned"
 
         for name, arguments in {
             "molar_mass_from_formula": {"formula": "H2O"},
@@ -218,6 +223,8 @@ def main() -> int:
                 "candidates": ["CCOC(=O)C"],
             },
             "lookup_reaction_thermochemistry": {"reaction_smiles": "C=C.[H][H]>>CC"},
+            "analyze_bli_kinetics": {"sample": "octet_r8"},
+            "analyze_itc_titration": {"sample": "peaq_apj"},
         }.items():
             step(name, lambda name=name, arguments=arguments: exercise(name, arguments))
 
