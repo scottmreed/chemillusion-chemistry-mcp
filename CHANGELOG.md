@@ -1,5 +1,15 @@
 # MyMol Chemistry releases
 
+## 1.5.0 — December 21, 2026
+
+The marketplace endpoint adds `analyze_spr_kinetics` (Cytiva/GE Biacore T200 `.bme`
+1:1 kinetics with mass transport and Steady State Affinity fitting, plus the shipped
+`t200_usp5` sample run) and `create_editable_chemistry_artifact` (round-trip verified
+ChemDraw `.cdxml` export), bringing the marketplace surface to 47 tools. All three
+biophysical instrument tools (`analyze_bli_kinetics`, `analyze_itc_titration`,
+`analyze_spr_kinetics`) now share the `chemillusion.instrument_result/1` schema.
+Gemini continues to serve the 1.1 inventory (25 tools).
+
 ## 1.3.0 — December 20, 2026
 
 The marketplace endpoint adds two read-only tools that process raw binding data.
