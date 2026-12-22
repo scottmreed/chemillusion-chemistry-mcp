@@ -72,13 +72,13 @@ works: `npx mcp-remote https://chemillusion.com/mcp/marketplace/mcp`.
 | Reactions | `analyze_reaction`, `render_reaction_coordinate_diagram` |
 | Mechanisms | `search_mechanism_animations`, `get_mechanism_animation`, `generate_mechanism_animation` |
 | Mechanism checking | `start_mechanism`, `submit_mechanism_step`, `get_mechanism`, `backtrack_mechanism`, `save_mechanism`, `animate_mechanism` |
-| Added in 1.2 | `molar_mass_from_formula`, `describe_structure`, `predict_nmr_spectrum`, `solve_nmr_structure`, `lookup_reaction_thermochemistry` |
-| Added in 1.3: instrument data | `analyze_bli_kinetics`, `analyze_itc_titration` |
+| Added in 1.2 | `molar_mass_from_formula`, `describe_structure`, `predict_nmr_spectrum`, `solve_nmr_structure`, `lookup_reaction_thermochemistry`, `create_editable_chemistry_artifact` |
+| Added in 1.3–1.5: instrument data | `analyze_bli_kinetics`, `analyze_itc_titration`, `analyze_spr_kinetics` |
 | NMR spectra | `start_nmr_analysis`, `get_nmr_analysis`, `revise_nmr_analysis`, `export_nmr_figure`, `save_nmr_analysis` |
 | Skills | `list_chemistry_skills`, `read_chemistry_skill` |
 
-That is 45 tools on the marketplace address. The Gemini address lists 25: everything
-above except the mechanism-checking, 1.2 and 1.3 additions, NMR and skill rows. `save_nmr_analysis` is marked
+That is 47 tools on the marketplace address. The Gemini address lists 25: everything
+above except the mechanism-checking, 1.2–1.5 additions, NMR and skill rows. `save_nmr_analysis` is marked
 `destructiveHint` because it writes to a ChemIllusion account, so most clients ask
 before running it.
 
@@ -88,9 +88,10 @@ NMR environments. The NMR estimates are approximate. Comparing a peak table
 ranks supplied candidates and cannot establish a unique structure. Reaction
 enthalpies come from a curated dataset with limited coverage.
 
-For binding data, attach a zipped Octet experiment folder or a MicroCal/PEAQ-ITC
-file and ask for the binding constants, or ask for the sample run (`octet_r8`,
-`peaq_apj`). Anonymous use allows three runs an hour per tool.
+For binding data, attach a zipped Octet experiment folder (`.frd`), a MicroCal/PEAQ-ITC
+file (`.itc` / `.apj`), or a Biacore T200 evaluation file (`.bme`) and ask for the binding
+constants, or ask for a shipped sample run (`octet_r8`, `peaq_apj`, `t200_usp5`). Anonymous
+use allows three runs an hour per tool.
 
 Your client lists the exact schemas (`tools/list`).
 
@@ -190,7 +191,7 @@ npx @modelcontextprotocol/inspector
 
 Choose transport "Streamable HTTP" and enter the server URL above. Then:
 
-1. **List tools.** 45 tools appear (25 on the Gemini address).
+1. **List tools.** 47 tools appear (25 on the Gemini address).
 2. **`render_molecule`** with `{"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}` returns an
    image of caffeine.
 3. **`render_newman_projection`** with
