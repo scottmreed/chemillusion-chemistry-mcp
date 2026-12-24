@@ -43,6 +43,8 @@ class Client:
         req = urllib.request.Request(self.url, data=json.dumps(payload).encode(), headers=headers,
                                      method="POST")
         try:
+            # The URL is chosen by whoever runs this script locally, never by a remote caller.
+            # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
             with urllib.request.urlopen(req, timeout=60) as resp:
                 status, body = resp.status, resp.read().decode()
                 sid = resp.headers.get("Mcp-Session-Id")
