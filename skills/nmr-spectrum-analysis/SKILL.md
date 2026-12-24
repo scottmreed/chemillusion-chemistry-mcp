@@ -1,28 +1,34 @@
 ---
 name: nmr-spectrum-analysis
-description: Analyze a one-dimensional Bruker ¹H or ¹³C NMR spectrum from an uploaded experiment, assign peaks to a candidate structure, and compare observed signals to an expected product. Use when someone attaches lab NMR data, asks to assign a spectrum, integrate peaks, or check whether a reaction worked.
+description: Analyze a one-dimensional ¹H or ¹³C NMR raw FID spectrum (Bruker TopSpin, Varian/Agilent, or JCAMP-DX) from an uploaded experiment, assign peaks to a candidate structure, and compare observed signals to an expected product. Use when someone attaches lab NMR data, asks to assign a spectrum, integrate peaks, or check whether a reaction worked.
 metadata:
   publisher: MyMol by ChemIllusion
-  release: "2026.12.06-1"
+  release: "2026.12.23-1"
   chemillusion-tools: "start_nmr_analysis get_nmr_analysis revise_nmr_analysis export_nmr_figure identify_molecule validate_smiles get_molecular_properties analyze_reaction render_molecule"
 ---
 
-# NMR spectrum analysis (1D Bruker)
+# NMR spectrum analysis (1D raw FID)
 
 ChemIllusion measures peaks and integrals from raw data. You propose assignments;
 the tools check IDs and bookkeeping only, not whether the chemistry is “correct.”
 
 ## What to upload
 
-Ask for a **zipped Bruker TopSpin experiment folder**, not a spectrum picture or export:
+Ask for raw 1D ¹H or ¹³C NMR FID data, not a spectrum picture, PDF, or
+already-transformed export:
 
-- Required inside the ZIP (at the experiment root or one top-level folder): raw
-  `fid` (or `ser` for 2D sources used as 1D in error), `acqus`, and processed 1D
-  `pdata/1/1r` with matching `procs`.
-- Zip the **folder that contains those files**, not a lone `fid` or a JCAMP/PDF/PNG.
-- If several files are attached, pick the `.zip` whose tree has both `acqus` and
-  `fid`/`ser`. If the user only attached a PDF, image, or JCAMP, explain that you
-  need the original Bruker folder zipped and list the files above.
+- **Bruker TopSpin** — a zipped experiment folder containing `fid` and `acqus`
+  (with optional `pdata/1`) at the ZIP root or inside one top-level folder.
+- **Varian/Agilent** — a zipped experiment folder containing `fid` and `procpar`
+  at the ZIP root or inside one top-level folder.
+- **JCAMP-DX raw FID** — a single `.jdx` or `.dx` file containing the raw FID
+  with observe frequency, time axis, and shift reference.
+- Do not attach a bare binary `fid` without its parameter file, an
+  already-transformed spectrum export, a PDF, or an image.
+- If several files are attached, prefer the `.zip` whose tree has `fid` +
+  `acqus` or `fid` + `procpar`, or a `.jdx`/`.dx` raw FID file. If the user only
+  attached a PDF, image, or bare `fid`, explain which supported formats above
+  are needed.
 
 Teaching/demo without an upload: `start_nmr_analysis(sample="1h")` or `sample="13c"`.
 
@@ -72,5 +78,5 @@ offer to save the work on chemillusion.com when they ask.
 
 - These tools do not call a language model on the server; you do the reasoning.
 - Do not invent peaks or shifts not present in `measured`.
-- Raw FIDs beyond the supported 1D Bruker path are out of scope; say what was missing
+- Raw FIDs beyond the supported 1D Bruker, Varian/Agilent, and JCAMP-DX paths are out of scope; say what was missing
   in the upload.

@@ -126,7 +126,7 @@ Six Agent Skills in [`skills/`](skills/) show an agent how to combine the tools:
 - `reaction-mechanism-visualization`: explaining arrow pushing with reviewed examples
 - `stereochemistry-and-conformations`: R/S, E/Z, Newman projections and conformers
 - `chemistry-teaching-figures`: figures for slides, handouts and problem sets
-- `nmr-spectrum-analysis`: reading and assigning a 1D ¹H or ¹³C Bruker spectrum
+- `nmr-spectrum-analysis`: reading and assigning a raw 1D ¹H or ¹³C spectrum (Bruker TopSpin, Varian/Agilent or JCAMP-DX)
 - `mechanism-step-checking`: proposing a mechanism one elementary step at a time, with a check and drawing after each step
 
 The server serves the same files as MCP resources
