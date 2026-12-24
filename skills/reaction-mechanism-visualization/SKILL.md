@@ -107,12 +107,21 @@ For an SN2 substitution of bromomethane by hydroxide:
 }
 ```
 
+Arrows end on an atom, never on a bond:
+- Lone pair or radical forming a bond: target the atom being bonded to.
+- Existing bond's electrons forming a new bond: `atom_id` is the atom being bonded to and
+  `through_atom_id` is the atom of the source bond that joins it. For a C=C (`a1`, `a2`)
+  whose `a1` bonds to `a5`: `{"kind":"atom","atom_id":"a5","through_atom_id":"a1"}`.
+
 Other operations are `{"kind":"add_species","smiles":"O"}` and
 `{"kind":"expose_hydrogen","atom_id":"a1"}`. The server constructs the states
 and products and checks each step. Do not submit invented product states or scores.
 
 Limits, checked before rendering:
-- 80 heavy atoms, 20 species, 20 arrows per step, at every state.
+- 2D: 80 heavy atoms, 20 species, 20 arrows per step, at every state. Up to 40 heavy
+  atoms use the standard view. Above 40, or when a step has no 3D model (such as
+  protonation by a bare `[H+]`), the same steps come back as flat curved-arrow
+  drawings and the result says `view: flat_2d`; describe it as a flat 2D drawing.
 - Six reaction steps, 24 total operations, 64,000 input bytes, 240 explicit atoms in 2D.
 - 3D: 40 heavy atoms, 120 total atoms including hydrogens, and the free-account
   strict eligibility checks. When a 3D refusal says to call again with

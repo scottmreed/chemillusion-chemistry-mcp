@@ -1,5 +1,17 @@
 # MyMol Chemistry releases
 
+## 1.6.0 — December 24, 2026
+
+Matches marketplace 1.6.0. The tool list is unchanged at 47 tools.
+
+- `start_nmr_analysis` and the `nmr-spectrum-analysis` skill now name every raw FID format
+  the server reads: zipped Bruker TopSpin, zipped Varian/Agilent, and JCAMP-DX (`.jdx`, `.dx`).
+- `start_mechanism` accepts a wider input; existing calls still work.
+- The `reaction-mechanism-visualization` skill explains where an arrow may end and the
+  2D and 3D size limits.
+
+Gemini continues to serve the 1.1 inventory (25 tools).
+
 ## 1.5.0 — December 21, 2026
 
 The marketplace endpoint adds `analyze_spr_kinetics` (Cytiva/GE Biacore T200 `.bme`
