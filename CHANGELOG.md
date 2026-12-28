@@ -1,5 +1,16 @@
 # MyMol Chemistry releases
 
+## 1.7.0 — December 27, 2026
+
+Matches marketplace 1.7.0. The tool list is unchanged at 47 tools.
+
+- `search_mechanism_animations` and `get_mechanism_animation` return a link to a teaching
+  document preview for each reviewed mechanism. `get_mechanism_animation` also returns a
+  link to watch it.
+- `analyze_symmetry` returns a link that opens the same molecule in the Symmetry Explorer.
+
+Gemini continues to serve the 1.1 inventory (25 tools).
+
 ## 1.6.0 — December 24, 2026
 
 Matches marketplace 1.6.0. The tool list is unchanged at 47 tools.
